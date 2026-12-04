@@ -299,6 +299,7 @@ ChatGPT、claude.ai、Claude Code 等支援 MCP OAuth 的客戶端**無需手動
 - **各場景的計分方式**：評分測驗和分型測驗場景下，`update_question` 不接受頂層的 `score` / `correctAnswer` / `aiMatch`——請改為傳入帶 `choices[i].score`（選項分值，Option Scoring）或 `choices[i].outcomes`（投票）的選項。
 - **各場景的題型範圍**：Ordering 僅限知識測驗；Rate 僅限評分測驗；評分測驗裡的 FillBlank 只收集資料；分型測驗接受 SingleCheck / MultiCheck / DropDown / TrueFalse（外加分頁符與展示區塊）。
 - **結果類型配圖**：結果類型的**配圖**暫不能透過 MCP 上傳，請在後台編輯器設定（MCP 更新 `report.outcomes` 時已設定的圖片會保留）。
+- **新測驗預設未發布**：用 `create_form`、`create_form_from_template` 或 `duplicate_form` 建立的測驗無法作答——連結會顯示「無法使用」頁面——直到用 `update_form` 加 `isActive: true` 發布，或在編輯器裡點 **發布**。AI 會被要求在發布前先徵求你的同意。詳見 [發布你的測驗](/zh-TW/publish#發布你的測驗)。
 - **場景建立後鎖定**；**語言**只有在測驗還沒有語言版本時才能改。
 - **刪除是軟刪**：`delete_form` 移入回收站（5 天後自動徹底清除），並非立即永久刪除；徹底刪除請在後台二次刪除。
 - **題數上限**：免費版每份測評最多 **50 道題**（分頁符、富文本、圖片輪播不計入），超過後 `create_form`、`add_question`、`insert_question` 會被拒絕；`duplicate_form`、`create_form_from_template` 不受限制。Pro 不限，詳見 [題數上限](/zh-TW/editor#題數上限)。

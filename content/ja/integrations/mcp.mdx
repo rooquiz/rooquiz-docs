@@ -298,6 +298,7 @@ OAuth に対応していないクライアント(Cursor、Codex CLI、Claude Des
 - **シーンごとの採点**:スコアクイズと結果タイプクイズのシーンでは、`update_question` はトップレベルの `score` / `correctAnswer` / `aiMatch` を拒否します。代わりに、`choices[i].score`(Option Scoring)または `choices[i].outcomes`(投票)を持つ選択肢を渡してください。
 - **シーンごとの設問タイプ**:Ordering は知識クイズ専用、Rate はスコアクイズ専用です。スコアクイズの FillBlank はデータを収集するだけです。結果タイプクイズで使えるのは SingleCheck / MultiCheck / DropDown / TrueFalse(と改ページ、表示用のブロック)です。
 - **結果タイプの画像**:結果タイプの **画像** はまだ MCP からアップロードできないため、エディターで設定してください(MCP で `report.outcomes` を更新しても、設定済みの画像は保持されます)。
+- **新しいクイズは未公開で始まります**:`create_form`、`create_form_from_template`、`duplicate_form` で作成したクイズは、`update_form` で `isActive: true` を指定して公開するか、エディターで **公開** をクリックするまで回答できません(リンクには利用できない旨のページが表示されます)。AI には公開前にあなたに確認するよう指示しています。[クイズを公開する](/ja/publish#クイズを公開する)を参照してください。
 - **シーンは作成後に固定されます**。**言語** を変更できるのは、クイズに言語バージョンがない間だけです。
 - **削除はソフトデリートです**:`delete_form` はゴミ箱に移動するだけで(5 日後に自動的に完全削除されます)、即座に完全削除されるわけではありません。完全に削除するには、管理画面で再度削除してください。
 - **設問数の上限**:Free プランでは 1 つのクイズに **50 問** までです(改ページ、リッチテキスト、画像カルーセルは含まれません)。それを超えると、`create_form`、`add_question`、`insert_question` は拒否されます。`duplicate_form` と `create_form_from_template` には制限がありません。Pro では無制限です。[設問数の上限](/ja/editor#設問数の上限)をご覧ください。

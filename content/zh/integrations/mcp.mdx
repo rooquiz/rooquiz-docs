@@ -299,6 +299,7 @@ ChatGPT、claude.ai、Claude Code 等支持 MCP OAuth 的客户端**无需手动
 - **按场景区分的计分方式**:在评分测验和分型测验场景下,`update_question` 不接受顶层的 `score` / `correctAnswer` / `aiMatch`——请改传带 `choices[i].score`(选项分值,Option Scoring)或 `choices[i].outcomes`(投票)的选项。
 - **各场景可用的题型**:Ordering 仅限知识测验;Rate 仅限评分测验;评分测验里的 FillBlank 只收集数据;分型测验接受 SingleCheck / MultiCheck / DropDown / TrueFalse(以及分页符和展示块)。
 - **结果类型配图**:结果类型的**配图**暂不能通过 MCP 上传,请在后台编辑器配置(MCP 更新 `report.outcomes` 时已配置的图片会保留)。
+- **新测评默认未发布**:用 `create_form`、`create_form_from_template` 或 `duplicate_form` 创建的测评无法作答——链接会显示不可用页面——直到用 `update_form` 加 `isActive: true` 发布,或在编辑器里点 **发布**。AI 会被要求在发布前先征求你的同意。详见 [发布测评](/zh/publish#发布测评)。
 - **场景创建后锁定**;**语言**只有在测验还没有语言版本时才能修改。
 - **删除是软删**:`delete_form` 移入回收站(5 天后自动彻底清除),并非立即永久删除;彻底删除请在后台二次删除。
 - **题数上限**:免费版每份测评最多 **50 道题**(分页符、富文本、图片轮播不计入),超过后 `create_form`、`add_question`、`insert_question` 会被拒绝;`duplicate_form`、`create_form_from_template` 不受限制。Pro 不限,详见 [题数上限](/zh/editor#题数上限)。
