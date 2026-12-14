@@ -204,7 +204,7 @@ Once connected, the AI assistant can call the 44 tools below. They all act on th
 | `list_forms` | List the current team's quizzes, newest first, without question content. |
 | `get_form` | View a quiz's full details (the `fields[]` question list, report config, etc.); call this first to get each question's `code` before editing — for outcome quizzes, the result-type `code`s live in `report.outcomeAnalysis.outcomes`. |
 | `update_form` | Update title, description, open/closed state, covers (`flagImg` / `landingImage`), theme, social share card (`openGraph`), system text, or merge-replace the `report` config by sub-key; for outcome quizzes, pass `report.outcomes` to merge-update result types by `code` (configured images are kept, and removing a type still referenced by question votes is rejected). **Language** can be changed only while the quiz has no language versions; **scene** never. |
-| `delete_form` | Move a quiz to the trash (soft delete): hidden from `list_forms`, recoverable for 5 days via `restore_form` (then permanently purged). Any team member can delete; submission records are kept until permanent purge. |
+| `delete_form` | Move a quiz to the trash (soft delete): hidden from `list_forms`, recoverable for 90 days via `restore_form` (then permanently purged). Any team member can delete; submission records are kept until permanent purge. |
 | `restore_form` | Restore a quiz deleted by `delete_form` from the trash. |
 | `duplicate_form` | Duplicate a quiz: clones its question structure, scoring, report, visuals and settings plus **all language translations** into a new quiz owned by you (with fresh links). Does **not** copy submission records, integrations or ban state. Optional `newTitle`. |
 
@@ -305,7 +305,7 @@ Read quiz performance and submissions so the AI can close the build → measure 
 - **Outcome images**: result-type **images** can't be uploaded via MCP yet — configure them in the editor (images already configured are kept when MCP updates `report.outcomes`).
 - **New quizzes start unpublished**: a quiz made with `create_form`, `create_form_from_template` or `duplicate_form` can't be answered — its link shows an unavailable page — until it's published with `update_form` and `isActive: true`, or with **Publish** in the editor. The AI is told to ask you before publishing. See [Publish your quiz](/en/publish#publish-your-quiz).
 - **Scene is locked** after creation; **language** can be changed only while the quiz has no language versions.
-- **Delete is a soft delete**: `delete_form` moves to the trash (auto-purged after 5 days), not an immediate permanent delete; for permanent removal, delete again in the admin UI.
+- **Delete is a soft delete**: `delete_form` moves to the trash (auto-purged after 90 days), not an immediate permanent delete; for permanent removal, delete again in the admin UI.
 - **Question limit**: a quiz holds at most **50 questions** on every plan, an AI Quiz at most 20 (page breaks, statements and image carousels don't count); `create_form`, `add_question` and `insert_question` are rejected past that. `duplicate_form` and `create_form_from_template` are not limited — see [Question limit](/en/editor#question-limit).
 - **Duplicate copies no data**: `duplicate_form` clones structure and translations only — it does **not** copy submission records or integrations (which hold secrets); the new quiz starts clean.
 - **Respondent identity fields are immutable**: `update_examinee` can't change email, team, or `examineeId` (they are the auth identity).
