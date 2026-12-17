@@ -1,23 +1,23 @@
 ---
 title: Exportar datos
-description: 'Exporta respuestas, leads y participantes como CSV en UTF-8 que se abre directamente en Excel: los dos tipos de exportación, la cuota y su reinicio, qué hacer si los datos son demasiados y qué contiene el archivo.'
+description: 'Exporta respuestas, leads y participantes como CSV en UTF-8 que se abre directamente en Excel: los dos tipos de exportación, los límites de uso, qué hacer si los datos son demasiados y qué contiene el archivo.'
 ---
 
 Las respuestas, los leads y los participantes se pueden exportar como **CSV** (UTF-8, se abre directamente en Excel).
 
 <Callout type="warning">
-  La exportación es una **función Pro** con un límite semanal de exportaciones, y solo los **propietarios y administradores** del equipo ven el botón **Exportar**. En el plan Free el botón sigue ahí, pero al hacer clic (para las filas seleccionadas o para todo) se abre un aviso para mejorar el plan.
+  La exportación es una **función Pro**, y solo los **propietarios y administradores** del equipo ven el botón **Exportar**. En el plan Free el botón sigue ahí, pero al hacer clic (para las filas seleccionadas o para todo) se abre un aviso para mejorar el plan.
 </Callout>
 
 ## Dos tipos de exportación
 
 | Método | Notas |
 | --- | --- |
-| **Exportar seleccionados** | Marca algunas filas y exporta solo esas. Se genera en tu navegador y **no consume tu cuota** (sigue siendo exclusivo de Pro) |
-| **Exportar todo** | Exporta todo lo que coincide con tus filtros actuales. Se genera en el servidor y **consume una exportación** |
+| **Exportar seleccionados** | Marca algunas filas y exporta solo esas. Se genera en tu navegador (sigue siendo exclusivo de Pro) |
+| **Exportar todo** | Exporta todo lo que coincide con tus filtros actuales. Se genera en el servidor en segundo plano |
 
 <Callout type="info">
-  Filtra antes de exportar. "Exportar todo" exporta el **resultado de los filtros actuales**, no toda la tabla: cuanto más preciso sea el filtro, más útil será el archivo y menos cuota gastarás.
+  Filtra antes de exportar. "Exportar todo" exporta el **resultado de los filtros actuales**, no toda la tabla: cuanto más preciso sea el filtro, más útil será el archivo.
 </Callout>
 
 ## El cuadro de confirmación
@@ -27,21 +27,16 @@ Las respuestas, los leads y los participantes se pueden exportar como **CSV** (U
 - **Alcance de los datos**: todos los datos o el resultado de los filtros actuales (puedes cambiarlo aquí mismo).
 - **Filas**: aproximadamente cuántas. Si el recuento falla, se te avisa y aun así puedes continuar.
 - **Formato del archivo**: CSV (UTF-8, se abre en Excel).
-- **Esta semana**: cuántas exportaciones te quedan de tu límite y cuándo se reinicia.
 
 Al confirmar, el archivo se **genera en segundo plano y se descarga automáticamente**; mientras tanto, puedes salir de la página.
 
-## Cuota y reinicio
+## Límites de uso
 
-La asignación semanal se reinicia el **lunes (UTC)**. Tanto el cuadro de diálogo como el mensaje de límite alcanzado te indican la hora exacta del reinicio.
-
-<Callout type="info">
-  **Solo las exportaciones fallidas no cuentan.** Cualquier otra exportación consume cuota en cuanto empieza, incluidas las que siguen en cola o en proceso.
-</Callout>
+En Pro no hay un número fijo de exportaciones. Para mantener el servicio estable, las exportaciones completas tienen un límite de seguridad generoso que el uso normal no alcanza. Si algún equipo llega a él, el botón **Exportar** se desactiva y su texto emergente te indica cuándo podrás volver a exportar. Las exportaciones fallidas y **Exportar seleccionados** nunca cuentan para ese límite.
 
 ## Cuando los datos son demasiados
 
-Hay un límite de filas por exportación. Si lo superas, la exportación se rechaza directamente (**sin consumir cuota**) y recibes un resumen listo para copiar y enviar por correo al soporte técnico, que la exportará por ti.
+Hay un límite de filas por exportación. Si lo superas, la exportación se rechaza directamente y recibes un resumen listo para copiar y enviar por correo al soporte técnico, que la exportará por ti.
 
 <Callout type="info">
   Si una exportación parece no terminar nunca, la página deja de esperar a los cinco minutos y te lo indica; el trabajo sigue ejecutándose en segundo plano, así que vuelve a la página un poco más tarde.

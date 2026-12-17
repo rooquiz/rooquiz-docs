@@ -1,23 +1,23 @@
 ---
 title: Exporter les données
-description: "Exportez réponses, leads et répondants en CSV UTF-8 lisible directement dans Excel : les deux modes d'export, le quota et sa réinitialisation, les jeux de données trop volumineux et le contenu du fichier."
+description: "Exportez réponses, leads et répondants en CSV UTF-8 lisible directement dans Excel : les deux modes d'export, les limites d'utilisation, les jeux de données trop volumineux et le contenu du fichier."
 ---
 
 Les réponses, les leads et les répondants peuvent tous être exportés au format **CSV** (UTF-8, s'ouvre directement dans Excel).
 
 <Callout type="warning">
-  L'export est une **fonctionnalité Pro**, avec un plafond hebdomadaire sur le nombre d'exports, et seuls les **propriétaires et administrateurs** de l'équipe voient le bouton **Exporter**. Avec le forfait Free, le bouton reste visible, mais cliquer dessus (pour les lignes sélectionnées comme pour l'ensemble) ouvre une invitation à passer à la version supérieure.
+  L'export est une **fonctionnalité Pro**, et seuls les **propriétaires et administrateurs** de l'équipe voient le bouton **Exporter**. Avec le forfait Free, le bouton reste visible, mais cliquer dessus (pour les lignes sélectionnées comme pour l'ensemble) ouvre une invitation à passer à la version supérieure.
 </Callout>
 
 ## Deux modes d'export
 
 | Méthode | Remarques |
 | --- | --- |
-| **Exporter la sélection** | Cochez quelques lignes et exportez uniquement celles-ci. Le fichier est généré dans votre navigateur et **ne consomme pas votre quota** (toujours réservé au forfait Pro) |
-| **Tout exporter** | Exporte tout ce qui correspond à vos filtres actuels. Le fichier est généré sur le serveur et **consomme un export** |
+| **Exporter la sélection** | Cochez quelques lignes et exportez uniquement celles-ci. Le fichier est généré dans votre navigateur (toujours réservé au forfait Pro) |
+| **Tout exporter** | Exporte tout ce qui correspond à vos filtres actuels. Le fichier est généré sur le serveur, en arrière-plan |
 
 <Callout type="info">
-  Filtrez avant d'exporter. « Tout exporter » exporte le **résultat des filtres actuels**, et non le tableau entier : plus le filtre est précis, plus le fichier est utile et moins vous consommez de quota.
+  Filtrez avant d'exporter. « Tout exporter » exporte le **résultat des filtres actuels**, et non le tableau entier : plus le filtre est précis, plus le fichier est utile.
 </Callout>
 
 ## La boîte de dialogue de confirmation
@@ -27,21 +27,16 @@ Les réponses, les leads et les répondants peuvent tous être exportés au form
 - **Périmètre des données** : toutes les données, ou le résultat des filtres actuels (modifiable directement ici).
 - **Lignes** : leur nombre approximatif. Si le comptage échoue, vous en êtes informé et pouvez tout de même continuer.
 - **Format du fichier** : CSV (UTF-8, s'ouvre dans Excel).
-- **Cette semaine** : le nombre d'exports restants par rapport à votre limite, et la date de réinitialisation.
 
 Après confirmation, le fichier est **généré en arrière-plan et téléchargé automatiquement** ; vous pouvez quitter la page entre-temps.
 
-## Quota et réinitialisation
+## Limites d'utilisation
 
-Le quota hebdomadaire est réinitialisé le **lundi (UTC)**. La boîte de dialogue comme le message de limite atteinte indiquent l'heure exacte de réinitialisation.
-
-<Callout type="info">
-  **Seuls les exports échoués ne sont pas comptabilisés.** Tout autre export consomme votre quota dès son lancement, y compris ceux encore en file d'attente ou en cours de traitement.
-</Callout>
+Le forfait Pro ne fixe aucun nombre d'exports. Pour préserver la stabilité du service, les exports complets sont soumis à une limite de sécurité généreuse qu'un usage normal n'atteint pas. Si une équipe l'atteint malgré tout, le bouton **Exporter** est désactivé et son info-bulle vous indique quand vous pourrez exporter de nouveau. Les exports échoués et **Exporter la sélection** ne sont jamais comptabilisés.
 
 ## Lorsque le jeu de données est trop volumineux
 
-Chaque export est soumis à une limite de lignes. Un export qui la dépasse est refusé d'emblée (**sans consommer de quota**) et vous obtenez un récapitulatif prêt à copier pour écrire au support technique, qui réalisera l'export pour vous.
+Chaque export est soumis à une limite de lignes. Un export qui la dépasse est refusé d'emblée et vous obtenez un récapitulatif prêt à copier pour écrire au support technique, qui réalisera l'export pour vous.
 
 <Callout type="info">
   Si un export semble tourner indéfiniment, la page cesse d'attendre au bout de cinq minutes et vous le signale : la tâche continue de s'exécuter en arrière-plan, revenez donc sur la page un peu plus tard.

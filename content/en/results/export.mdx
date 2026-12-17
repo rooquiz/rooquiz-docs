@@ -1,23 +1,23 @@
 ---
 title: Exporting Data
-description: 'Export responses, leads and respondents as UTF-8 CSV that opens straight in Excel: the two kinds of export, the quota and reset, what to do when a dataset is too large, and what the file contains.'
+description: 'Export responses, leads and respondents as UTF-8 CSV that opens straight in Excel: the two kinds of export, usage limits, what to do when a dataset is too large, and what the file contains.'
 ---
 
 Responses, leads and respondents can all be exported as **CSV** (UTF-8, opens directly in Excel).
 
 <Callout type="warning">
-  Export is a **Pro feature** with a weekly cap on the number of exports, and only team **owners and admins** see the **Export** button. On the Free plan the button is still there, but clicking it — for selected rows or for everything — opens an upgrade prompt.
+  Export is a **Pro feature**, and only team **owners and admins** see the **Export** button. On the Free plan the button is still there, but clicking it — for selected rows or for everything — opens an upgrade prompt.
 </Callout>
 
 ## Two kinds of export
 
 | Method | Notes |
 | --- | --- |
-| **Export selected** | Tick some rows and export just those. Generated in your browser and **does not use your quota** (still Pro only) |
-| **Export all** | Exports everything matching your current filters. Generated on the server and **uses one export** |
+| **Export selected** | Tick some rows and export just those. Generated in your browser (still Pro only) |
+| **Export all** | Exports everything matching your current filters. Generated on the server in the background |
 
 <Callout type="info">
-  Filter before you export. "Export all" exports the **current filter results**, not the whole table — the tighter the filter, the more useful the file and the less quota you burn.
+  Filter before you export. "Export all" exports the **current filter results**, not the whole table — the tighter the filter, the more useful the file.
 </Callout>
 
 ## The confirmation dialog
@@ -27,21 +27,16 @@ Responses, leads and respondents can all be exported as **CSV** (UTF-8, opens di
 - **Data range** — all data, or the current filter results (switchable right here).
 - **Rows** — roughly how many. If the count fails you're told, and you can still proceed.
 - **File format** — CSV (UTF-8, opens in Excel).
-- **This week** — how many exports remain out of your limit, and when it resets.
 
 Confirm and the file is **generated in the background and downloads automatically**; you can leave the page in the meantime.
 
-## Quota and reset
+## Usage limits
 
-The weekly allowance resets on **Monday UTC**. Both the dialog and the limit-reached message tell you the exact reset time.
-
-<Callout type="info">
-  **Only failed exports don't count.** Every other export uses your quota as soon as it starts — including ones still queued or processing.
-</Callout>
+There's no set number of exports on Pro. To keep the service healthy, full exports have a generous safety limit that normal use won't reach. If a team ever hits it, the **Export** button is disabled and its tooltip tells you when you can export again. Failed exports and **Export selected** never count toward it.
 
 ## When the dataset is too large
 
-There's a row limit per export. Going over it is rejected outright (**without using quota**) and you get a ready-to-copy summary to email technical support, who will export it for you.
+There's a row limit per export. Going over it is rejected outright and you get a ready-to-copy summary to email technical support, who will export it for you.
 
 <Callout type="info">
   If an export seems to spin forever, the page stops waiting after five minutes and says so — the job is still running in the background, so come back to the page a little later.

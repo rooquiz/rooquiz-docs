@@ -1,23 +1,23 @@
 ---
 title: Exportação de dados
-description: 'Exporte respostas, leads e respondentes em CSV UTF-8 que abre no Excel: os dois tipos de exportação, a cota semanal e sua renovação, o que fazer com volumes grandes e o que o arquivo contém.'
+description: 'Exporte respostas, leads e respondentes em CSV UTF-8 que abre no Excel: os dois tipos de exportação, os limites de uso, o que fazer com volumes grandes e o que o arquivo contém.'
 ---
 
 Respostas, leads e respondentes podem ser exportados em **CSV** (UTF-8, abre diretamente no Excel).
 
 <Callout type="warning">
-  A exportação é um **recurso Pro** com um limite semanal de exportações, e apenas os **proprietários e administradores** da equipe veem o botão **Exportar**. No plano Free o botão continua lá, mas clicar nele — para as linhas selecionadas ou para tudo — abre um aviso de upgrade.
+  A exportação é um **recurso Pro**, e apenas os **proprietários e administradores** da equipe veem o botão **Exportar**. No plano Free o botão continua lá, mas clicar nele — para as linhas selecionadas ou para tudo — abre um aviso de upgrade.
 </Callout>
 
 ## Dois tipos de exportação
 
 | Método | Observações |
 | --- | --- |
-| **Exportar selecionados** | Marque algumas linhas e exporte só elas. O arquivo é gerado no seu navegador e **não consome sua cota** (ainda assim, exclusivo do Pro) |
-| **Exportar tudo** | Exporta tudo o que corresponde aos filtros atuais. O arquivo é gerado no servidor e **consome uma exportação** |
+| **Exportar selecionados** | Marque algumas linhas e exporte só elas. O arquivo é gerado no seu navegador (ainda assim, exclusivo do Pro) |
+| **Exportar tudo** | Exporta tudo o que corresponde aos filtros atuais. O arquivo é gerado no servidor, em segundo plano |
 
 <Callout type="info">
-  Filtre antes de exportar. "Exportar tudo" exporta o **resultado dos filtros atuais**, não a tabela inteira — quanto mais preciso o filtro, mais útil o arquivo e menos cota você gasta.
+  Filtre antes de exportar. "Exportar tudo" exporta o **resultado dos filtros atuais**, não a tabela inteira — quanto mais preciso o filtro, mais útil o arquivo.
 </Callout>
 
 ## A caixa de confirmação
@@ -27,21 +27,16 @@ Respostas, leads e respondentes podem ser exportados em **CSV** (UTF-8, abre dir
 - **Intervalo de dados** — todos os dados ou o resultado dos filtros atuais (dá para alternar ali mesmo).
 - **Volume de dados** — aproximadamente quantas linhas. Se a contagem falhar, você é avisado e ainda pode prosseguir.
 - **Formato do arquivo** — CSV (UTF-8, abre no Excel).
-- **Esta semana** — quantas exportações ainda restam do seu limite e quando ele é renovado.
 
 Confirme e o arquivo é **gerado em segundo plano e baixado automaticamente**; enquanto isso, você pode sair da página.
 
-## Cota e renovação
+## Limites de uso
 
-A cota semanal é renovada na **segunda-feira (UTC)**. Tanto a caixa de confirmação quanto a mensagem de limite atingido informam o horário exato da renovação.
-
-<Callout type="info">
-  **Só as exportações com falha não contam.** Todas as outras consomem sua cota assim que começam — inclusive as que ainda estão na fila ou em processamento.
-</Callout>
+No Pro não há um número fixo de exportações. Para manter o serviço estável, as exportações completas têm um limite de segurança generoso que o uso normal não atinge. Se uma equipe chegar a atingi-lo, o botão **Exportar** fica desativado e a dica dele informa quando você poderá exportar de novo. Exportações com falha e **Exportar selecionados** nunca contam para esse limite.
 
 ## Quando o volume de dados é grande demais
 
-Há um limite de linhas por exportação. Ultrapassá-lo faz a exportação ser recusada na hora (**sem consumir cota**), e você recebe um resumo pronto para copiar e enviar por e-mail ao suporte técnico, que fará a exportação para você.
+Há um limite de linhas por exportação. Ultrapassá-lo faz a exportação ser recusada na hora, e você recebe um resumo pronto para copiar e enviar por e-mail ao suporte técnico, que fará a exportação para você.
 
 <Callout type="info">
   Se uma exportação parecer não terminar nunca, a página para de esperar após cinco minutos e avisa — o processo continua rodando em segundo plano, então volte à página um pouco mais tarde.
