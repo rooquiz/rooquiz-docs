@@ -13,7 +13,7 @@ RooQuiz exposes a small, read-only **REST API** so you can pull your team's form
 
 - You authenticate with an **account API key** (prefix `rqp_acct_`) that belongs to a team.
 - The key can **read all forms in that team**. It is not tied to a person, so it keeps working when members come and go.
-- Only a **team owner** can create, view, or revoke account API keys.
+- Only a **team owner** can create, view, or revoke account API keys. Creating a key needs the **Pro** plan; keys created earlier keep working on Free and can still be revoked or deleted.
 - The API is **read-only**: it returns form definitions and submissions, and cannot create, change or delete anything.
 
 ## Get an API key
