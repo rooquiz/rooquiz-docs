@@ -1,9 +1,9 @@
 ---
 title: Fragetypen
-description: 'Die 11 Antwort-Fragetypen von RooQuiz plus Anzeigeblöcke, nach Zweck gruppiert – Auswahl, Eingabe, Bewertung, Reihenfolge und mehr: was jeder Typ erfasst, wofür er passt und welcher Quiztyp ihn nutzen kann.'
+description: 'Die 9 Antwort-Fragetypen von RooQuiz plus Anzeigeblöcke, nach Zweck gruppiert – Auswahl, Eingabe, Bewertung, Reihenfolge und mehr: was jeder Typ erfasst, wofür er passt und welcher Quiztyp ihn nutzen kann.'
 ---
 
-RooQuiz bietet 11 Antwort-Fragetypen sowie Anzeige- und Strukturblöcke (Rich-Text, Bildkarussell, Seitenumbruch). Sie sind unten nach Zweck gruppiert, damit Sie für jede Frage das passende Format wählen können.
+RooQuiz bietet 9 Antwort-Fragetypen sowie Anzeige- und Strukturblöcke (Rich-Text, Bildkarussell, Seitenumbruch). Sie sind unten nach Zweck gruppiert, damit Sie für jede Frage das passende Format wählen können.
 
 ## Auswahl
 
@@ -20,6 +20,7 @@ RooQuiz bietet 11 Antwort-Fragetypen sowie Anzeige- und Strukturblöcke (Rich-Te
 | --- | --- | --- |
 | **Lückentext** | Texteingabe | Kurzantworten, offene Antworten, „Sonstiges, bitte erläutern“ |
 | **Zahl** | Zahleneingabe (mit Validierung) | Alter, Betrag, Menge |
+| **Datei-Upload** | Teilnehmer laden Dateien hoch | Lebensläufe, Arbeitsproben, Fotos |
 
 ## Bewertung & Reihenfolge
 
@@ -42,21 +43,18 @@ Diese Blöcke strukturieren das Quiz und erfassen keine Antwort.
 
 Fragetypen sind nicht zwischen allen Quiztypen austauschbar – manche haben keine natürliche „richtige Antwort“, andere können nicht für einen Ergebnistyp stimmen. Der linke Bereich listet nur die Typen auf, die für den aktuellen Quiztyp verfügbar sind.
 
-| Typ | Wissensquiz | Bewertetes Quiz | Ergebnisquiz |
-| --- | --- | --- | --- |
-| Einfach-/Mehrfachauswahl / Dropdown / Richtig-Falsch | ✅ | ✅ | ✅ |
-| Lückentext | ✅ kann anhand einer richtigen Antwort bewertet werden | ✅ **wird nur erfasst, nie bewertet** | ❌ |
-| Zahl | ✅ kann anhand einer richtigen Antwort bewertet werden | ✅ die eingegebene Zahl fließt in Formeln ein | ❌ |
-| Bewertung | ❌ | ✅ | ❌ |
-| Reihenfolge | ✅ | ❌ | ❌ |
-| Rich-Text / Bildkarussell / Seitenumbruch | ✅ | ✅ | ✅ |
+| Typ | Wissensquiz | Bewertetes Quiz | Ergebnisquiz | KI-Quiz |
+| --- | --- | --- | --- | --- |
+| Einfach-/Mehrfachauswahl / Dropdown / Richtig-Falsch | ✅ | ✅ | ✅ | ✅ |
+| Lückentext | ✅ kann anhand einer richtigen Antwort bewertet werden | ✅ **wird nur erfasst, nie bewertet** | ❌ | ✅ |
+| Zahl | ✅ kann anhand einer richtigen Antwort bewertet werden | ✅ die eingegebene Zahl fließt in Formeln ein | ❌ | ✅ |
+| Datei-Upload | ❌ | ✅ **wird nur erfasst, nie bewertet** | ❌ | ✅ die KI wertet die Datei für den Bericht aus |
+| Bewertung | ❌ | ✅ | ❌ | ✅ |
+| Reihenfolge | ✅ | ❌ | ❌ | ❌ |
+| Rich-Text / Bildkarussell / Seitenumbruch | ✅ | ✅ | ✅ | ✅ |
 
 <Callout type="info">
   In einem Bewerteten Quiz **erfasst eine Lückentext-Frage nur Text**: Sie erzeugt keine Punkte und kann in keiner Bewertungsformel referenziert werden. Sie eignet sich ideal für ein abschließendes „Gibt es sonst noch etwas, das wir wissen sollten?“ nach den bewerteten Fragen, damit offener Lead-Kontext zusammen mit allem anderen eingeht.
-</Callout>
-
-<Callout type="info">
-  In einem Bewerteten Quiz kann eine Auswahlfrage außerdem auf **Nur Daten erfassen** umgestellt werden: Die Antwort wird erfasst, aber nicht bewertet – keine Optionspunkte, und Formeln können die Frage nicht verwenden. Teilnehmer sehen einfache Optionsfelder / Kontrollkästchen statt A/B/C-Badges. Wird die Frage noch in einer Formel referenziert, müssen Sie sie vor dem Speichern aus dieser Formel entfernen. Nutzen Sie das für Profilfragen (Rolle, Unternehmensgröße), die Leads segmentieren sollen, ohne die Punktzahl zu verändern.
 </Callout>
 
 <Callout type="info">

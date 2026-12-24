@@ -1,9 +1,9 @@
 ---
 title: Tipos de questão
-description: 'Os 11 tipos de questão com resposta do RooQuiz e os blocos de exibição, agrupados por finalidade — escolha, entrada, avaliação, ordenação e outros —, o que cada um coleta, onde se encaixa e qual tipo de quiz pode usá-lo.'
+description: 'Os 9 tipos de questão com resposta do RooQuiz e os blocos de exibição, agrupados por finalidade — escolha, entrada, avaliação, ordenação e outros —, o que cada um coleta, onde se encaixa e qual tipo de quiz pode usá-lo.'
 ---
 
-O RooQuiz oferece 11 tipos de questão com resposta, além de blocos de exibição e de estrutura (Rich text, Carrossel de imagens, Quebra de página). Eles estão agrupados abaixo por finalidade para ajudar você a escolher o formato certo para cada questão.
+O RooQuiz oferece 9 tipos de questão com resposta, além de blocos de exibição e de estrutura (Rich text, Carrossel de imagens, Quebra de página). Eles estão agrupados abaixo por finalidade para ajudar você a escolher o formato certo para cada questão.
 
 ## Escolha
 
@@ -20,6 +20,7 @@ O RooQuiz oferece 11 tipos de questão com resposta, além de blocos de exibiç�
 | --- | --- | --- |
 | **Preencher a lacuna** | Entrada de texto | Respostas curtas, respostas abertas, "Outro, explique" |
 | **Número** | Entrada numérica (com validação) | Idade, valor, quantidade |
+| **Envio de arquivo** | Os respondentes enviam arquivos | Currículos, amostras de trabalho, fotos |
 
 ## Avaliação e ordenação
 
@@ -42,21 +43,18 @@ Estes blocos estruturam o quiz e não coletam resposta.
 
 Os tipos de questão não são intercambiáveis entre os tipos de quiz — alguns não têm uma "resposta correta" natural, outros não podem votar em um tipo de resultado. O painel esquerdo lista apenas os tipos disponíveis para o tipo de quiz atual.
 
-| Tipo | Quiz de conhecimento | Quiz com pontuação | Quiz de resultado |
-| --- | --- | --- | --- |
-| Escolha única / Múltipla escolha / Lista suspensa / Verdadeiro-Falso | ✅ | ✅ | ✅ |
-| Preencher a lacuna | ✅ pode ser corrigida com base em uma resposta correta | ✅ **apenas coletada, nunca pontuada** | ❌ |
-| Número | ✅ pode ser corrigida com base em uma resposta correta | ✅ o número enviado alimenta as fórmulas | ❌ |
-| Avaliação | ❌ | ✅ | ❌ |
-| Ordenação | ✅ | ❌ | ❌ |
-| Rich text / Carrossel de imagens / Quebra de página | ✅ | ✅ | ✅ |
+| Tipo | Quiz de conhecimento | Quiz com pontuação | Quiz de resultado | Quiz com IA |
+| --- | --- | --- | --- | --- |
+| Escolha única / Múltipla escolha / Lista suspensa / Verdadeiro-Falso | ✅ | ✅ | ✅ | ✅ |
+| Preencher a lacuna | ✅ pode ser corrigida com base em uma resposta correta | ✅ **apenas coletada, nunca pontuada** | ❌ | ✅ |
+| Número | ✅ pode ser corrigida com base em uma resposta correta | ✅ o número enviado alimenta as fórmulas | ❌ | ✅ |
+| Envio de arquivo | ❌ | ✅ **apenas coletado, nunca pontuado** | ❌ | ✅ a IA lê o arquivo para escrever o relatório |
+| Avaliação | ❌ | ✅ | ❌ | ✅ |
+| Ordenação | ✅ | ❌ | ❌ | ❌ |
+| Rich text / Carrossel de imagens / Quebra de página | ✅ | ✅ | ✅ | ✅ |
 
 <Callout type="info">
   Em um Quiz com pontuação, uma **questão de preencher a lacuna apenas coleta texto**: ela não gera pontuação e não pode ser referenciada por uma fórmula de pontuação. É a escolha certa para um "há algo mais que devemos saber?" no final, depois das questões pontuadas, para que o contexto aberto do lead chegue junto com o restante.
-</Callout>
-
-<Callout type="info">
-  Em um Quiz com pontuação, uma questão de escolha também pode ser alterada para **Apenas coletar dados**: a resposta é registrada, mas não pontuada — sem pontuação nas opções, e as fórmulas não podem usar a questão. Os respondentes veem botões de opção / caixas de seleção simples, em vez dos selos A/B/C. Se uma fórmula ainda referencia a questão, você precisa removê-la dessa fórmula antes de salvar. Use para questões de perfil (cargo, tamanho da empresa) que devem segmentar os leads sem mexer na pontuação.
 </Callout>
 
 <Callout type="info">

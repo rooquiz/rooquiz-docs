@@ -1,9 +1,9 @@
 ---
 title: Types de questions
-description: "Les 11 types de questions à réponse de RooQuiz et les blocs d'affichage, classés par usage (choix, saisie, notation, classement…) : ce que chacun recueille, où l'utiliser et quel type de quiz peut s'en servir."
+description: "Les 9 types de questions à réponse de RooQuiz et les blocs d'affichage, classés par usage (choix, saisie, notation, classement…) : ce que chacun recueille, où l'utiliser et quel type de quiz peut s'en servir."
 ---
 
-RooQuiz propose 11 types de questions à réponse, ainsi que des blocs d'affichage et de structure (Texte enrichi, Carrousel d'images, Saut de page). Ils sont regroupés ci-dessous par usage pour vous aider à choisir le bon format pour chaque question.
+RooQuiz propose 9 types de questions à réponse, ainsi que des blocs d'affichage et de structure (Texte enrichi, Carrousel d'images, Saut de page). Ils sont regroupés ci-dessous par usage pour vous aider à choisir le bon format pour chaque question.
 
 ## Choix
 
@@ -20,6 +20,7 @@ RooQuiz propose 11 types de questions à réponse, ainsi que des blocs d'afficha
 | --- | --- | --- |
 | **Texte à trous** | Saisie de texte | Réponses courtes, réponses ouvertes, « Autre, veuillez préciser » |
 | **Nombre** | Saisie numérique (avec validation) | Âge, montant, quantité |
+| **Pièce jointe** | Les répondants envoient des fichiers | CV, travaux, photos |
 
 ## Notation et classement
 
@@ -42,21 +43,18 @@ Ces blocs structurent le quiz et ne recueillent aucune réponse.
 
 Les types de questions ne sont pas interchangeables d'un type de quiz à l'autre : certains n'ont pas de « bonne réponse » naturelle, d'autres ne peuvent pas voter pour un type de résultat. Le volet de gauche ne liste que les types disponibles pour le type de quiz en cours.
 
-| Type | Quiz de connaissances | Quiz noté | Quiz de résultat |
-| --- | --- | --- | --- |
-| Choix unique / multiple / Liste déroulante / Vrai-Faux | ✅ | ✅ | ✅ |
-| Texte à trous | ✅ peut être corrigé par rapport à une bonne réponse | ✅ **recueilli uniquement, jamais noté** | ❌ |
-| Nombre | ✅ peut être corrigé par rapport à une bonne réponse | ✅ le nombre saisi alimente les formules | ❌ |
-| Notation | ❌ | ✅ | ❌ |
-| Classement | ✅ | ❌ | ❌ |
-| Texte enrichi / Carrousel d'images / Saut de page | ✅ | ✅ | ✅ |
+| Type | Quiz de connaissances | Quiz noté | Quiz de résultat | Quiz IA |
+| --- | --- | --- | --- | --- |
+| Choix unique / multiple / Liste déroulante / Vrai-Faux | ✅ | ✅ | ✅ | ✅ |
+| Texte à trous | ✅ peut être corrigé par rapport à une bonne réponse | ✅ **recueilli uniquement, jamais noté** | ❌ | ✅ |
+| Nombre | ✅ peut être corrigé par rapport à une bonne réponse | ✅ le nombre saisi alimente les formules | ❌ | ✅ |
+| Pièce jointe | ❌ | ✅ **recueillie uniquement, jamais notée** | ❌ | ✅ l'IA la lit pour rédiger le rapport |
+| Notation | ❌ | ✅ | ❌ | ✅ |
+| Classement | ✅ | ❌ | ❌ | ❌ |
+| Texte enrichi / Carrousel d'images / Saut de page | ✅ | ✅ | ✅ | ✅ |
 
 <Callout type="info">
   Dans un Quiz noté, une **question Texte à trous ne fait que recueillir du texte** : elle ne produit aucun score et ne peut pas être référencée par une formule de notation. Elle convient parfaitement à une question de clôture du type « Autre chose à nous dire ? » après les questions notées, afin que le contexte ouvert sur le lead arrive avec le reste.
-</Callout>
-
-<Callout type="info">
-  Dans un Quiz noté, une question à choix peut aussi passer en **Collecter les données uniquement** : la réponse est enregistrée mais pas notée, sans scores d'option, et les formules ne peuvent pas utiliser la question. Les répondants voient de simples boutons radio / cases à cocher au lieu des pastilles A/B/C. Si une formule référence encore la question, vous devez l'en retirer avant d'enregistrer. Utilisez-la pour les questions de profil (poste, taille de l'entreprise) qui doivent segmenter les leads sans faire bouger le score.
 </Callout>
 
 <Callout type="info">

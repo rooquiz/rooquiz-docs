@@ -1,9 +1,9 @@
 ---
 title: Tipos de preguntas
-description: 'Los 11 tipos de preguntas con respuesta de RooQuiz y los bloques de presentación, agrupados por finalidad (elección, entrada, valoración, orden y más): qué recopila cada uno, dónde encaja y qué tipo de quiz puede usarlo.'
+description: 'Los 9 tipos de preguntas con respuesta de RooQuiz y los bloques de presentación, agrupados por finalidad (elección, entrada, valoración, orden y más): qué recopila cada uno, dónde encaja y qué tipo de quiz puede usarlo.'
 ---
 
-RooQuiz ofrece 11 tipos de preguntas con respuesta, además de bloques de presentación y estructura (Texto enriquecido, Carrusel de imágenes, Salto de página). A continuación se agrupan por finalidad para ayudarte a elegir el formato adecuado para cada pregunta.
+RooQuiz ofrece 9 tipos de preguntas con respuesta, además de bloques de presentación y estructura (Texto enriquecido, Carrusel de imágenes, Salto de página). A continuación se agrupan por finalidad para ayudarte a elegir el formato adecuado para cada pregunta.
 
 ## Elección
 
@@ -20,6 +20,7 @@ RooQuiz ofrece 11 tipos de preguntas con respuesta, además de bloques de presen
 | --- | --- | --- |
 | **Completar el espacio** | Entrada de texto | Respuestas breves, respuestas abiertas, "Otro, especifica" |
 | **Número** | Entrada numérica (con validación) | Edad, importe, cantidad |
+| **Subida de archivos** | Los participantes suben archivos | CV, muestras de trabajo, fotos |
 
 ## Valoración y orden
 
@@ -42,21 +43,18 @@ Estos bloques estructuran el quiz y no recopilan respuesta.
 
 Los tipos de preguntas no son intercambiables entre tipos de quiz: algunos no tienen una "respuesta correcta" natural y otros no pueden votar por un tipo de resultado. El panel izquierdo solo muestra los tipos disponibles para el tipo de quiz actual.
 
-| Tipo | Cuestionario de conocimiento | Cuestionario con puntuación | Cuestionario de resultado |
-| --- | --- | --- | --- |
-| Opción única / Opción múltiple / Lista desplegable / Verdadero-Falso | ✅ | ✅ | ✅ |
-| Completar el espacio | ✅ se puede calificar con una respuesta correcta | ✅ **solo se recopila, nunca se puntúa** | ❌ |
-| Número | ✅ se puede calificar con una respuesta correcta | ✅ el número enviado alimenta las fórmulas | ❌ |
-| Valoración | ❌ | ✅ | ❌ |
-| Ordenar | ✅ | ❌ | ❌ |
-| Texto enriquecido / Carrusel de imágenes / Salto de página | ✅ | ✅ | ✅ |
+| Tipo | Cuestionario de conocimiento | Cuestionario con puntuación | Cuestionario de resultado | Quiz de IA |
+| --- | --- | --- | --- | --- |
+| Opción única / Opción múltiple / Lista desplegable / Verdadero-Falso | ✅ | ✅ | ✅ | ✅ |
+| Completar el espacio | ✅ se puede calificar con una respuesta correcta | ✅ **solo se recopila, nunca se puntúa** | ❌ | ✅ |
+| Número | ✅ se puede calificar con una respuesta correcta | ✅ el número enviado alimenta las fórmulas | ❌ | ✅ |
+| Subida de archivos | ❌ | ✅ **solo se recopila, nunca se puntúa** | ❌ | ✅ la IA los lee para redactar el informe |
+| Valoración | ❌ | ✅ | ❌ | ✅ |
+| Ordenar | ✅ | ❌ | ❌ | ❌ |
+| Texto enriquecido / Carrusel de imágenes / Salto de página | ✅ | ✅ | ✅ | ✅ |
 
 <Callout type="info">
   En un Cuestionario con puntuación, una **pregunta de completar el espacio solo recopila texto**: no genera puntuación y no se puede referenciar en una fórmula de puntuación. Es ideal como cierre tipo "¿algo más que debamos saber?" después de las preguntas puntuadas, para que el contexto abierto del lead llegue junto con lo demás.
-</Callout>
-
-<Callout type="info">
-  En un Cuestionario con puntuación, una pregunta de opción también se puede cambiar a **Solo recopilar datos**: la respuesta se registra pero no se puntúa (sin puntuación por opción, y las fórmulas no pueden usar la pregunta). Los participantes ven botones de opción / casillas normales en lugar de las insignias A/B/C. Si una fórmula todavía hace referencia a la pregunta, tienes que quitarla de esa fórmula antes de guardar. Úsalo para preguntas de perfil (cargo, tamaño de la empresa) que deben segmentar leads sin mover la puntuación.
 </Callout>
 
 <Callout type="info">

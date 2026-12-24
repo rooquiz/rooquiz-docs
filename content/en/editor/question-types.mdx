@@ -1,9 +1,9 @@
 ---
 title: Question Types
-description: 'The 11 RooQuiz answer question types plus display blocks, grouped by purpose — choice, input, rating, ordering and more — what each one collects, where it fits, and which quiz type can use it.'
+description: 'The 9 RooQuiz answer question types plus display blocks, grouped by purpose — choice, input, rating, ordering and more — what each one collects, where it fits, and which quiz type can use it.'
 ---
 
-RooQuiz offers 11 answer question types plus display and structural blocks (Rich Text, Image Carousel, Page Break). They are grouped below by purpose to help you pick the right format for each question.
+RooQuiz offers 9 answer question types plus display and structural blocks (Rich Text, Image Carousel, Page Break). They are grouped below by purpose to help you pick the right format for each question.
 
 ## Choice
 
@@ -20,6 +20,7 @@ RooQuiz offers 11 answer question types plus display and structural blocks (Rich
 | --- | --- | --- |
 | **Fill-in-the-blank** | Text input | Short answers, open-ended responses, "Other, please explain" |
 | **Number** | Numeric input (with validation) | Age, amount, quantity |
+| **File upload** | Respondents upload files | CVs, work samples, photos |
 
 ## Rating & ordering
 
@@ -42,21 +43,18 @@ These blocks structure the quiz and collect no answer.
 
 Question types are not interchangeable across quiz types — some have no natural "correct answer", others cannot vote for a result type. The left-hand panel only lists the types available to the current quiz type.
 
-| Type | Knowledge Quiz | Scored Quiz | Outcome Quiz |
-| --- | --- | --- | --- |
-| Single / Multiple choice / Dropdown / True-False | ✅ | ✅ | ✅ |
-| Fill-in-the-blank | ✅ can be graded against a correct answer | ✅ **collected only, never scored** | ❌ |
-| Number | ✅ can be graded against a correct answer | ✅ the submitted number feeds formulas | ❌ |
-| Rating | ❌ | ✅ | ❌ |
-| Ordering | ✅ | ❌ | ❌ |
-| Rich Text / Image Carousel / Page Break | ✅ | ✅ | ✅ |
+| Type | Knowledge Quiz | Scored Quiz | Outcome Quiz | AI Quiz |
+| --- | --- | --- | --- | --- |
+| Single / Multiple choice / Dropdown / True-False | ✅ | ✅ | ✅ | ✅ |
+| Fill-in-the-blank | ✅ can be graded against a correct answer | ✅ **collected only, never scored** | ❌ | ✅ |
+| Number | ✅ can be graded against a correct answer | ✅ the submitted number feeds formulas | ❌ | ✅ |
+| File upload | ❌ | ✅ **collected only, never scored** | ❌ | ✅ the AI reads it for the report |
+| Rating | ❌ | ✅ | ❌ | ✅ |
+| Ordering | ✅ | ❌ | ❌ | ❌ |
+| Rich Text / Image Carousel / Page Break | ✅ | ✅ | ✅ | ✅ |
 
 <Callout type="info">
   In a Scored Quiz, a **fill-in-the-blank question only collects text**: it produces no score and cannot be referenced by a scoring formula. It is the right fit for a closing "anything else we should know?" after the scored questions, so open-ended lead context comes in with the rest.
-</Callout>
-
-<Callout type="info">
-  In a Scored Quiz, a choice question can also be switched to **Collect data only**: the answer is recorded but not scored — no option scores, and formulas can't use the question. Respondents see plain radio buttons / checkboxes instead of A/B/C badges. If a formula still references the question, you have to remove it from that formula before saving. Use it for profile questions (role, company size) that should segment leads without moving the score.
 </Callout>
 
 <Callout type="info">
