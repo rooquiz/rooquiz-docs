@@ -36,7 +36,7 @@ description: '퀴즈를 내 웹사이트에 직접 임베드해 방문자가 페
 ### 기본 iframe
 
 ```html
-<iframe src="https://YOUR_QUIZ_DOMAIN/a/YOUR_QUIZ_TOKEN?embed=1" width="100%" height="600" style="border:0;" title="RooQuiz"></iframe>
+<iframe src="https://YOUR_QUIZ_DOMAIN/a/YOUR_QUIZ_TOKEN?embed=1" width="100%" height="600" style="border:0;" title="RooQuiz" allowfullscreen></iframe>
 ```
 
 iframe은 항상 사용자 지정 경로가 아닌 퀴즈의 고정 주소 `/a/<token>`을 가리킵니다. 따라서 나중에 사용자 지정 경로를 바꿔도 이미 사이트에 넣어 둔 임베드 코드는 깨지지 않습니다.
