@@ -186,7 +186,7 @@ Once connected, the AI assistant can call the 44 tools below. They all act on th
 | `list_my_tenants` | List all teams you belong to, marking the currently active one. |
 | `get_active_tenant` | Return the team the token is currently active in (including its team address); all writes default to it. |
 | `switch_active_tenant` | Switch the active team (persists across sessions; target must be a team you've joined). |
-| `invite_member` | Invite someone to the active team by email as member or admin; an invitation email with a join link is sent. Owner / admin only. |
+| `invite_member` | Invite someone to the active team by email as a member; an invitation email with a join link is sent. Owner / admin only. To add an admin, use Settings → Members in RooQuiz. |
 | `update_tenant_slug` | Change the team address — the first path segment of every quiz link on the platform domain. Owner / admin only. Every public quiz link moves at once and the old address stops working; `/a/<token>` links keep working. |
 
 ### Templates
