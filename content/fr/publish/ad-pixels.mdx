@@ -47,9 +47,9 @@ Dans un quiz, ouvrez **Paramètres → Suivi des conversions** et repérez **Pix
 | Quiz terminé | À l'envoi du quiz | `QuizComplete` (personnalisé) | `CompleteRegistration` | `quiz_complete` | `rooquiz_complete` |
 | Résultat consulté | Le répondant voit son propre résultat | `QuizResult` (personnalisé) | `ViewContent` | `quiz_result` | `rooquiz_result` |
 | Lead capturé | Le répondant passe la vérification par e-mail avant le rapport | `Lead` | `SubmitForm` | `generate_lead` | `rooquiz_lead` |
-| Clic sur le CTA du résultat | Clic sur l'appel à l'action de la page de résultats | `Contact` | `Contact` | `report_cta_click` | `rooquiz_cta_click` |
+| Clic sur le CTA du résultat | Clic sur un appel à l'action de la page de résultats qui ouvre un lien | `Contact` | `Contact` | `report_cta_click` | `rooquiz_cta_click` |
 | Rendez-vous réservé | Réservation via le bloc de rendez-vous de la page de résultats | `Schedule` | `Contact` | `booking_created` | `rooquiz_booking` |
-| Résultat partagé | Clic sur un bouton de partage | `QuizShare` (personnalisé) | — | `share_click` | `rooquiz_share` |
+| Résultat partagé | Clic sur un bouton de partage, y compris un bouton CTA qui partage le résultat | `QuizShare` (personnalisé) | — | `share_click` | `rooquiz_share` |
 
 LinkedIn reçoit les événements pour lesquels un ID de conversion est renseigné.
 

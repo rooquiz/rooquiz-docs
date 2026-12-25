@@ -32,12 +32,13 @@ In einem **Bewerteten Quiz** geht es bei der Bewertung eher um ein „Profil“ 
 
 - **Mehrdimensionale Bewertung**: Legen Sie mehrere Dimensionen an, jede mit **einer eigenen Formel** über Fragecodes; nach dem Absenden liefert die Formel jeder Dimension deren Punktzahl, oft als **Netzdiagramm** dargestellt. Eine Dimension ohne Formel hat immer 0 Punkte.
 - **Ergebnisprofil**: Leiten Sie aus den Dimensionspunkten Aussagen zu Persönlichkeit oder Fähigkeiten ab.
+- **Niedrigste Dimension**: Aktivieren Sie unter **Dimensionsanalyse → Niedrigste Dimension** die Option **In der Ergebniskarte anzeigen**, und die Karte nennt den Bereich, der zuerst verbessert werden sollte, z. B. „Zuerst verbessern: Preise, 3 von 9“. Den Text vor dem Namen können Sie ändern. Die Option ist standardmäßig aus; lassen Sie sie aus bei Persönlichkeitstests oder wenn eine hohe Punktzahl das Problem ist. Wer ein geteiltes Ergebnis öffnet, sieht diese Zeile nicht.
 
 ### So wird die Gesamtpunktzahl berechnet
 
 Standardmäßig ist die Gesamtpunktzahl eines Bewerteten Quiz die **Summe aller bewerteten Fragen**: die Punkte der gewählten Optionen bei Einfachauswahl, Mehrfachauswahl, Dropdown und Richtig/Falsch sowie die vergebenen Sterne bei einer Bewertungsfrage (oder die Punkte, die Sie für diesen Stern festgelegt haben). Die Höchstpunktzahl ist die Summe der höchstmöglichen Punkte jeder Frage, sodass die Ergebnisseite einen Punktering zeigen kann. Antworten auf Zahlfragen werden nicht addiert – das sind Rohwerte wie ein Alter, keine Punkte.
 
-Sie brauchen Gewichtungen, Dimensionspunkte oder Zahlantworten in der Gesamtpunktzahl? Schreiben Sie in den Berichtseinstellungen unter Gesamtanalyse eine **Formel**. Eine Formel ersetzt die Standardsumme und kann auf Fragecodes und Dimensionscodes verweisen – etwa eine Frage doppelt zählen oder zwei Dimensionen addieren. Mit einer Formel gibt es keine natürliche Höchstpunktzahl, daher zeigt die Ergebnisseite die Punktzahl ohne Ring.
+Sie brauchen Gewichtungen, Dimensionspunkte oder Zahlantworten in der Gesamtpunktzahl? Schreiben Sie in den Berichtseinstellungen unter Gesamtanalyse eine **Formel**. Eine Formel ersetzt die Standardsumme und kann auf Fragecodes und Dimensionscodes verweisen – etwa eine Frage doppelt zählen oder zwei Dimensionen addieren. RooQuiz leitet die Höchstpunktzahl aus der Formel ab, daher zeigt die Ergebnisseite die Punktzahl weiterhin mit ihrer Höchstpunktzahl, auch bei den Dimensionen. Ist das nicht möglich – weil die Formel eine Bedingung enthält, durch eine Antwort teilt, dieselbe Frage addiert und subtrahiert oder eine Zahlenfrage oder ausgeblendete Frage verwendet –, erscheint nur die Punktzahl.
 
 **Lückentext erfasst nur Text und wird nie bewertet** – freier Text kann nicht in Berechnungen einfließen, erzeugt daher keine Punkte und erscheint nicht unter den einfügbaren Feldern im Formeleditor. Damit ist er genau richtig, um innerhalb einer bewerteten Auswertung eine offene Frage zu stellen („Gibt es sonst noch etwas, das wir wissen sollten?“).
 
@@ -54,7 +55,7 @@ Teilen Sie die Gesamtpunktzahl unter **Punktestufen-Konfiguration** im Bereich *
 
 ### CTA-Buttons
 
-Aktivieren Sie unter **CTA-Button** den Button und legen Sie einen **Standard-Button** fest (Text und Link). Jede Stufe – bzw. jedes Ergebnis in einem Ergebnisquiz – ohne eigenen Button verwendet den Standard-Button; lassen Sie ihn leer, zeigen nur Stufen mit eigenem Button einen an. Ist **CTA-Button** deaktiviert, zeigt kein Ergebnis einen Button. Siehe [CTA-Button auf der Ergebnisseite](/de/results/reports#cta-button-auf-der-ergebnisseite).
+Aktivieren Sie unter **CTA-Button** den Button und legen Sie einen **Standard-Button** fest, der einen Link öffnet oder das Ergebnis teilt. Jede Stufe – bzw. jedes Ergebnis in einem Ergebnisquiz – ohne eigenen Button verwendet den Standard-Button; lassen Sie ihn leer, zeigen nur Stufen mit eigenem Button einen an. Ist **CTA-Button** deaktiviert, zeigt kein Ergebnis einen Button. Siehe [CTA-Button auf der Ergebnisseite](/de/results/reports#cta-button-auf-der-ergebnisseite).
 
 ### Weiterleitung nach dem Absenden (Pro)
 

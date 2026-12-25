@@ -47,9 +47,9 @@ On a quiz, open **Settings → Conversion tracking** and find **Ad tracking pixe
 | Quiz completed | The quiz is submitted | `QuizComplete` (custom) | `CompleteRegistration` | `quiz_complete` | `rooquiz_complete` |
 | Result viewed | The respondent sees their own result | `QuizResult` (custom) | `ViewContent` | `quiz_result` | `rooquiz_result` |
 | Lead captured | The respondent passes the email gate before the report | `Lead` | `SubmitForm` | `generate_lead` | `rooquiz_lead` |
-| Result CTA clicked | A click on the result page call to action | `Contact` | `Contact` | `report_cta_click` | `rooquiz_cta_click` |
+| Result CTA clicked | A click on a result page call to action that opens a link | `Contact` | `Contact` | `report_cta_click` | `rooquiz_cta_click` |
 | Call booked | A booking through the result page booking block | `Schedule` | `Contact` | `booking_created` | `rooquiz_booking` |
-| Result shared | A click on a share button | `QuizShare` (custom) | — | `share_click` | `rooquiz_share` |
+| Result shared | A click on a share button, including a CTA button that shares the result | `QuizShare` (custom) | — | `share_click` | `rooquiz_share` |
 
 LinkedIn receives the events that have a conversion ID filled in.
 

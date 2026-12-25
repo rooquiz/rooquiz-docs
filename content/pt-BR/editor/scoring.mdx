@@ -32,12 +32,13 @@ Em um **Quiz com pontuação**, a pontuação tem mais a ver com "traçar um per
 
 - **Pontuação multidimensional**: defina várias dimensões, cada uma com **a própria fórmula** sobre os códigos das questões; após o envio, a fórmula de cada dimensão gera a pontuação dela, geralmente exibida em um **gráfico de radar**. Uma dimensão sem fórmula sempre tem pontuação 0.
 - **Perfil de resultado**: gere conclusões de personalidade/habilidade com base nas pontuações das dimensões.
+- **Dimensão mais baixa**: em **Análise por Dimensões → Dimensão mais baixa**, ative **Mostrar no cartão de resultado** e o cartão indica o que trabalhar primeiro, por exemplo “Melhore primeiro: Preços, 3 de 9”. Você pode mudar o texto antes do nome. Vem desativada por padrão; deixe assim em testes de personalidade ou quando o problema for uma pontuação alta. Os amigos que abrem um resultado compartilhado não veem essa linha.
 
 ### Como o total é calculado
 
 Por padrão, o total de um Quiz com pontuação é a **soma de todas as questões pontuadas**: os pontos das opções escolhidas em questões de escolha única, múltipla escolha, lista suspensa e verdadeiro/falso, mais as estrelas dadas em uma questão de avaliação (ou a pontuação que você definiu para aquela estrela). A pontuação máxima é a soma da maior pontuação possível de cada questão, o que permite à página de resultados exibir um anel de pontuação. Respostas de número não entram na soma — são valores brutos, como uma idade, não pontos.
 
-Precisa de pesos, pontuações de dimensão ou respostas de número no total? Escreva uma **fórmula** em Análise geral, nas configurações do relatório. Uma fórmula substitui a soma padrão e pode fazer referência a códigos de questão e de dimensão — por exemplo, contar uma questão em dobro ou somar duas dimensões. Com uma fórmula não há uma pontuação máxima natural, então a página de resultados mostra a pontuação sem o anel.
+Precisa de pesos, pontuações de dimensão ou respostas de número no total? Escreva uma **fórmula** em Análise geral, nas configurações do relatório. Uma fórmula substitui a soma padrão e pode fazer referência a códigos de questão e de dimensão — por exemplo, contar uma questão em dobro ou somar duas dimensões. O RooQuiz calcula a pontuação máxima a partir da fórmula, então a página de resultados continua mostrando a pontuação sobre o máximo, inclusive nas dimensões. Quando isso não é possível — a fórmula usa uma condição, divide por uma resposta, soma e subtrai a mesma questão ou inclui uma questão de número ou oculta —, só a pontuação aparece.
 
 **Preencher a lacuna apenas coleta texto e nunca é pontuada** — texto livre não pode entrar em cálculos, então não gera pontuação e não aparece entre os campos que podem ser inseridos no editor de fórmulas. Isso a torna a forma certa de fazer uma pergunta aberta ("há algo mais que devemos saber?") dentro de uma avaliação pontuada.
 
@@ -54,7 +55,7 @@ Divida a pontuação total em **níveis** (0–60 precisa melhorar / 60–80 bom
 
 ### Botões de CTA
 
-Em **Botão de CTA**, ative o botão e defina um **botão padrão** (texto e link). Todo nível — ou todo resultado, em um Quiz de resultado — sem botão próprio usa o padrão; deixe o padrão vazio e só os níveis com botão próprio mostram um. Desative o **Botão de CTA** e nenhum resultado mostra botão. Veja [Botão de CTA da página de resultado](/pt-BR/results/reports#botão-de-cta-da-página-de-resultado).
+Em **Botão de CTA**, ative o botão e defina um **botão padrão** que abra um link ou compartilhe o resultado. Todo nível — ou todo resultado, em um Quiz de resultado — sem botão próprio usa o padrão; deixe o padrão vazio e só os níveis com botão próprio mostram um. Desative o **Botão de CTA** e nenhum resultado mostra botão. Veja [Botão de CTA da página de resultado](/pt-BR/results/reports#botão-de-cta-da-página-de-resultado).
 
 ### Redirecionamento após o envio (Pro)
 

@@ -32,12 +32,13 @@ In a **Scored Quiz**, scoring is more about "profiling" than right/wrong:
 
 - **Multi-dimensional scoring**: Define several dimensions, each with **its own formula** over question codes; after submission, each dimension's formula gives its score, often shown as a **radar chart**. A dimension with no formula always scores 0.
 - **Result profile**: Produce personality/ability conclusions based on dimension scores.
+- **Lowest dimension**: Under **Dimension analysis → Lowest dimension**, turn on **Show in the result card** and the card names the area to work on first, e.g. "Fix first: Pricing, 3 of 9". You can change the words before the name. It's off by default; leave it off for personality quizzes, or when a high score is the problem. Friends who open a shared result don't see this line.
 
 ### How the total is calculated
 
 By default a Scored Quiz total is the **sum of every scored question**: the points of the chosen options in single choice, multiple choice, dropdown and true/false questions, plus the stars given on a rating question (or the score you set for that star). The full mark is the sum of each question's highest possible score, which lets the result page draw a score ring. Number answers are not added in — they are raw values such as an age, not points.
 
-Need weights, dimension scores or number answers in the total? Write a **formula** under Overall Analysis in the report settings. A formula replaces the default sum and can reference question codes and dimension codes — for example, count one question double, or add up two dimensions. With a formula there is no natural full mark, so the result page shows the score without a ring.
+Need weights, dimension scores or number answers in the total? Write a **formula** under Overall Analysis in the report settings. A formula replaces the default sum and can reference question codes and dimension codes — for example, count one question double, or add up two dimensions. RooQuiz works out the full mark from the formula, so the result page still shows the score out of its full mark, dimension scores included. When it can't — the formula uses a condition, divides by an answer, both adds and subtracts the same question, or includes a number or hidden question — only the score is shown.
 
 **Fill-in-the-blank only collects text and is never scored** — free text cannot take part in arithmetic, so it produces no score and does not appear among the insertable fields in the formula editor. That makes it the right way to ask one open-ended question ("anything else we should know?") inside a scored assessment.
 
@@ -54,7 +55,7 @@ Split the total score into **levels** (0–60 needs work / 60–80 good / 80+ ex
 
 ### CTA buttons
 
-Under **CTA Button**, switch the button on and set a **default button** (text and link). Every level — or every outcome, in an Outcome Quiz — without a button of its own uses the default; leave the default empty and only levels with their own button show one. Switch **CTA Button** off and no result shows a button. See [Result page CTA button](/en/results/reports#result-page-cta-button).
+Under **CTA Button**, switch the button on and set a **default button** that opens a link or shares the result. Every level — or every outcome, in an Outcome Quiz — without a button of its own uses the default; leave the default empty and only levels with their own button show one. Switch **CTA Button** off and no result shows a button. See [Result page CTA button](/en/results/reports#result-page-cta-button).
 
 ### Redirect after submission (Pro)
 

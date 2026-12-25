@@ -32,12 +32,13 @@ En un **Cuestionario con puntuación**, puntuar consiste más en "elaborar un pe
 
 - **Puntuación multidimensional**: define varias dimensiones, cada una con **su propia fórmula** sobre códigos de pregunta; tras el envío, la fórmula de cada dimensión da su puntuación, que a menudo se muestra como un **gráfico de radar**. Una dimensión sin fórmula siempre puntúa 0.
 - **Perfil de resultado**: genera conclusiones de personalidad o capacidad a partir de las puntuaciones por dimensión.
+- **Dimensión más baja**: en **Análisis por dimensiones → Dimensión más baja**, activa **Mostrar en la tarjeta de resultados** y la tarjeta indica qué trabajar primero, por ejemplo «Mejora primero: Precios, 3 de 9». Puedes cambiar el texto que va antes del nombre. Está desactivada por defecto; déjala así en tests de personalidad o cuando el problema sea una puntuación alta. Los amigos que abren un resultado compartido no ven esta línea.
 
 ### Cómo se calcula el total
 
 Por defecto, el total de un Cuestionario con puntuación es la **suma de todas las preguntas puntuadas**: los puntos de las opciones elegidas en preguntas de opción única, opción múltiple, lista desplegable y verdadero/falso, más las estrellas dadas en una pregunta de valoración (o la puntuación que hayas fijado para esa estrella). La puntuación máxima es la suma de la puntuación más alta posible de cada pregunta, lo que permite a la página de resultados mostrar un anillo de puntuación. Las respuestas de número no se suman: son valores en bruto, como una edad, no puntos.
 
-¿Necesitas ponderaciones, puntuaciones de dimensión o respuestas de número en el total? Escribe una **fórmula** en Análisis general, dentro de la configuración del informe. Una fórmula sustituye la suma por defecto y puede referenciar códigos de pregunta y de dimensión; por ejemplo, contar una pregunta el doble o sumar dos dimensiones. Con una fórmula no hay una puntuación máxima natural, así que la página de resultados muestra la puntuación sin anillo.
+¿Necesitas ponderaciones, puntuaciones de dimensión o respuestas de número en el total? Escribe una **fórmula** en Análisis general, dentro de la configuración del informe. Una fórmula sustituye la suma por defecto y puede referenciar códigos de pregunta y de dimensión; por ejemplo, contar una pregunta el doble o sumar dos dimensiones. RooQuiz calcula la puntuación máxima a partir de la fórmula, así que la página de resultados sigue mostrando la puntuación sobre su máximo, también en las dimensiones. Cuando no es posible —la fórmula usa una condición, divide por una respuesta, suma y resta la misma pregunta, o incluye una pregunta de número u oculta—, solo se muestra la puntuación.
 
 **Completar el espacio solo recopila texto y nunca se puntúa**: el texto libre no puede participar en operaciones aritméticas, así que no genera puntuación y no aparece entre los campos que se pueden insertar en el editor de fórmulas. Por eso es la forma adecuada de hacer una pregunta abierta ("¿algo más que debamos saber?") dentro de una evaluación con puntuación.
 
@@ -54,7 +55,7 @@ Divide la puntuación total en **niveles** (0–60 necesita mejorar / 60–80 bi
 
 ### Botones de CTA
 
-En **Botón de CTA**, activa el botón y define un **botón predeterminado** (texto y enlace). Cada nivel (o cada resultado, en un Cuestionario de resultado) que no tenga botón propio usa el predeterminado; si dejas vacío el predeterminado, solo muestran botón los niveles que tienen uno propio. Desactiva **Botón de CTA** y ningún resultado muestra botón. Consulta [Botón de CTA en la página de resultados](/es/results/reports#botón-de-cta-en-la-página-de-resultados).
+En **Botón de CTA**, activa el botón y define un **botón predeterminado** que abra un enlace o comparta el resultado. Cada nivel (o cada resultado, en un Cuestionario de resultado) que no tenga botón propio usa el predeterminado; si dejas vacío el predeterminado, solo muestran botón los niveles que tienen uno propio. Desactiva **Botón de CTA** y ningún resultado muestra botón. Consulta [Botón de CTA en la página de resultados](/es/results/reports#botón-de-cta-en-la-página-de-resultados).
 
 ### Redirección tras el envío (Pro)
 

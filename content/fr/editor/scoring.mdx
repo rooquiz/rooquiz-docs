@@ -32,12 +32,13 @@ Dans un **Quiz noté**, la notation sert davantage à « dresser un profil » qu
 
 - **Notation multidimensionnelle** : définissez plusieurs dimensions, chacune avec **sa propre formule** portant sur les codes de question ; après l'envoi, la formule de chaque dimension donne son score, souvent affiché sous forme de **graphique radar**. Une dimension sans formule obtient toujours 0.
 - **Profil de résultat** : produisez des conclusions sur la personnalité ou les compétences à partir des scores par dimension.
+- **Dimension la plus faible** : sous **Analyse par dimension → Dimension la plus faible**, activez **Afficher dans la carte de résultat** et la carte indique le point à travailler en premier, par exemple « À améliorer en premier : Tarifs, 3 sur 9 ». Le texte placé avant le nom est modifiable. L'option est désactivée par défaut ; laissez-la ainsi pour les tests de personnalité, ou quand c'est un score élevé qui pose problème. Les amis qui ouvrent un résultat partagé ne voient pas cette ligne.
 
 ### Comment le total est calculé
 
 Par défaut, le total d'un Quiz noté est la **somme de toutes les questions notées** : les points des options choisies dans les questions à choix unique, à choix multiple, à liste déroulante et vrai/faux, plus les étoiles données à une question de notation (ou le score que vous avez fixé pour cette étoile). Le score maximal est la somme du meilleur score possible de chaque question, ce qui permet à la page de résultats d'afficher un anneau de score. Les réponses aux questions de nombre ne sont pas additionnées : ce sont des valeurs brutes, comme un âge, pas des points.
 
-Besoin de pondérations, de scores de dimension ou de réponses nombre dans le total ? Écrivez une **formule** dans Analyse globale, dans les paramètres du rapport. Une formule remplace la somme par défaut et peut référencer des codes de question et de dimension — par exemple compter une question double, ou additionner deux dimensions. Avec une formule, il n'y a pas de score maximal naturel : la page de résultats affiche le score sans anneau.
+Besoin de pondérations, de scores de dimension ou de réponses nombre dans le total ? Écrivez une **formule** dans Analyse globale, dans les paramètres du rapport. Une formule remplace la somme par défaut et peut référencer des codes de question et de dimension — par exemple compter une question double, ou additionner deux dimensions. RooQuiz déduit le score maximal de la formule : la page de résultats affiche donc toujours le score par rapport à son maximum, dimensions comprises. Quand c'est impossible — la formule contient une condition, divise par une réponse, ajoute et soustrait la même question, ou utilise une question nombre ou masquée —, seul le score s'affiche.
 
 **Le Texte à trous ne fait que recueillir du texte et n'est jamais noté** : un texte libre ne peut pas entrer dans un calcul, il ne produit donc aucun score et n'apparaît pas parmi les champs insérables dans l'éditeur de formules. C'est donc la bonne façon de poser une question ouverte (« Autre chose à nous dire ? ») au sein d'une évaluation notée.
 
@@ -54,7 +55,7 @@ Découpez le score total en **niveaux** (0–60 à améliorer / 60–80 bien / 8
 
 ### Boutons CTA
 
-Sous **Bouton CTA**, activez le bouton et définissez un **bouton par défaut** (texte et lien). Chaque niveau (ou chaque résultat, dans un Quiz de résultat) sans bouton propre utilise celui par défaut ; laissez le bouton par défaut vide et seuls les niveaux dotés de leur propre bouton en affichent un. Désactivez **Bouton CTA** et aucun résultat n'affiche de bouton. Consultez [Bouton CTA de la page de résultats](/fr/results/reports#bouton-cta-de-la-page-de-résultats).
+Sous **Bouton CTA**, activez le bouton et définissez un **bouton par défaut**, qui ouvre un lien ou partage le résultat. Chaque niveau (ou chaque résultat, dans un Quiz de résultat) sans bouton propre utilise celui par défaut ; laissez le bouton par défaut vide et seuls les niveaux dotés de leur propre bouton en affichent un. Désactivez **Bouton CTA** et aucun résultat n'affiche de bouton. Consultez [Bouton CTA de la page de résultats](/fr/results/reports#bouton-cta-de-la-page-de-résultats).
 
 ### Redirection après soumission (Pro)
 
