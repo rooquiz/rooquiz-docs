@@ -287,7 +287,7 @@ Consulta el rendimiento de los quizzes y las respuestas para que la AI pueda cer
 | Herramienta | Qué hace |
 | --- | --- |
 | `prepare_image_upload` | Paso 1: emite una URL de subida directa para una portada o imagen (sube el archivo con PUT a esa URL). |
-| `finalize_image_upload` | Paso 2: verifica y registra la imagen en la biblioteca multimedia del equipo y devuelve un id de recurso; haz referencia a él mediante `flagImg` / `landingImage` de `update_form`. |
+| `finalize_image_upload` | Paso 2: verifica y registra la imagen en la biblioteca multimedia del equipo y devuelve un id de recurso; haz referencia a él mediante `flagImg` / `landingImage` de `update_form`, o `report.outcomes[].image` para un tipo de resultado. |
 
 <Callout type="info">
   Flujos habituales:
@@ -302,7 +302,7 @@ Consulta el rendimiento de los quizzes y las respuestas para que la AI pueda cer
 - **El tipo de pregunta no se puede cambiar**: para cambiar el tipo, usa `delete_question` y luego `add_question` para reconstruirla. Las opciones se pueden reemplazar en bloque con `update_question`, pero los **votos de resultado de TrueFalse** (`trueOutcomes` / `falseOutcomes`) siguen requiriendo eliminar y volver a crear.
 - **Puntuación según el escenario**: en los escenarios de cuestionario con puntuación y de resultado, `update_question` rechaza `score` / `correctAnswer` / `aiMatch` en el nivel superior; pasa en su lugar opciones con `choices[i].score` (Option Scoring) o `choices[i].outcomes` (votos).
 - **Tipos de pregunta por escenario**: Ordering es exclusivo del cuestionario de conocimiento; Rate es exclusivo del cuestionario con puntuación; FillBlank en un cuestionario con puntuación solo recopila datos; los cuestionarios de resultado aceptan SingleCheck / MultiCheck / DropDown / TrueFalse (además de saltos de página y bloques de presentación).
-- **Imágenes de resultado**: las **imágenes** de los tipos de resultado todavía no se pueden subir mediante MCP: configúralas en el editor (las imágenes ya configuradas se conservan cuando MCP actualiza `report.outcomes`).
+- **Imágenes de resultado**: define la **imagen** de un tipo de resultado con `report.outcomes[].image` en `create_form` o `update_form`. Acepta un id de recurso de `finalize_image_upload` o la URL de una imagen que ya esté en la biblioteca multimedia del equipo. Si la omites, `update_form` conserva la imagen actual; pasa una cadena vacía para quitarla.
 - **Los quizzes nuevos empiezan sin publicar**: un quiz creado con `create_form`, `create_form_from_template` o `duplicate_form` no se puede responder (su enlace muestra una página no disponible) hasta que se publica con `update_form` e `isActive: true`, o con **Publicar** en el editor. La IA tiene instrucciones de preguntarte antes de publicar. Consulta [Publica tu quiz](/es/publish#publica-tu-quiz).
 - **El escenario queda fijado** tras la creación; el **idioma** solo se puede cambiar mientras el quiz no tenga versiones de idioma.
 - **La eliminación es lógica**: `delete_form` mueve el quiz a la papelera (se purga automáticamente a los 90 días), no lo elimina definitivamente al instante; para eliminarlo de forma permanente, vuelve a eliminarlo en la interfaz de administración.

@@ -287,7 +287,7 @@ Lesen Sie Quiz-Performance und Einsendungen, damit die KI den Kreislauf aus Erst
 | Tool | Funktion |
 | --- | --- |
 | `prepare_image_upload` | Schritt 1: stellt eine Direkt-Upload-URL für ein Titelbild/Bild aus (die Datei per PUT dorthin senden). |
-| `finalize_image_upload` | Schritt 2: prüft das Bild, übernimmt es in die Medienbibliothek des Teams und gibt eine Medien-ID zurück; referenzieren Sie es über `flagImg` / `landingImage` von `update_form`. |
+| `finalize_image_upload` | Schritt 2: prüft das Bild, übernimmt es in die Medienbibliothek des Teams und gibt eine Medien-ID zurück; referenzieren Sie es über `flagImg` / `landingImage` von `update_form` oder, für einen Ergebnistyp, über `report.outcomes[].image`. |
 
 <Callout type="info">
   Typische Abläufe:
@@ -302,7 +302,7 @@ Lesen Sie Quiz-Performance und Einsendungen, damit die KI den Kreislauf aus Erst
 - **Der Fragetyp lässt sich nicht ändern**: Um den Typ zu wechseln, verwenden Sie `delete_question` und dann `add_question`, um die Frage neu aufzubauen. Auswahloptionen lassen sich mit `update_question` als Ganzes ersetzen, aber **TrueFalse-Stimmen im Ergebnisquiz** (`trueOutcomes` / `falseOutcomes`) erfordern weiterhin Löschen und Neuanlegen.
 - **Szenenspezifische Bewertung**: In den Szenen Bewertetes Quiz und Ergebnisquiz lehnt `update_question` die Parameter `score` / `correctAnswer` / `aiMatch` auf oberster Ebene ab – übergeben Sie stattdessen Auswahloptionen mit `choices[i].score` (Option Scoring) oder `choices[i].outcomes` (Stimmen).
 - **Fragetypen pro Szene**: Ordering gibt es nur im Wissensquiz; Rate nur im Bewerteten Quiz; FillBlank erfasst im Bewerteten Quiz nur Daten; Ergebnisquizze akzeptieren SingleCheck / MultiCheck / DropDown / TrueFalse (plus Seitenumbrüche und Anzeigeblöcke).
-- **Ergebnisbilder**: **Bilder** von Ergebnistypen können noch nicht über MCP hochgeladen werden – konfigurieren Sie sie im Editor (bereits konfigurierte Bilder bleiben erhalten, wenn MCP `report.outcomes` aktualisiert).
+- **Ergebnisbilder**: Das **Bild** eines Ergebnistyps setzen Sie mit `report.outcomes[].image` in `create_form` oder `update_form`. Erlaubt sind eine Medien-ID aus `finalize_image_upload` oder die URL eines Bildes, das bereits in der Medienbibliothek Ihres Teams liegt. Lassen Sie das Feld weg, behält `update_form` das aktuelle Bild; eine leere Zeichenfolge entfernt es.
 - **Neue Quizze starten unveröffentlicht**: Ein mit `create_form`, `create_form_from_template` oder `duplicate_form` erstelltes Quiz kann nicht beantwortet werden – sein Link zeigt eine Seite „nicht verfügbar“ –, bis es mit `update_form` und `isActive: true` oder über **Veröffentlichen** im Editor veröffentlicht wird. Die KI ist angewiesen, Sie vor dem Veröffentlichen zu fragen. Siehe [Ihr Quiz veröffentlichen](/de/publish#ihr-quiz-veröffentlichen).
 - **Die Szene ist nach dem Erstellen gesperrt**; die **Sprache** lässt sich nur ändern, solange das Quiz keine Sprachversionen hat.
 - **Löschen ist ein Soft Delete**: `delete_form` verschiebt in den Papierkorb (nach 90 Tagen automatisch endgültig gelöscht), es löscht nicht sofort endgültig; für die endgültige Entfernung löschen Sie erneut in der Admin-Oberfläche.

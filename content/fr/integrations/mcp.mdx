@@ -287,7 +287,7 @@ Consultez les performances des quiz et les réponses pour que l'IA puisse boucle
 | Outil | Rôle |
 | --- | --- |
 | `prepare_image_upload` | Étape 1 : génère une URL de téléversement direct pour une couverture ou une image (envoyez-y le fichier en PUT). |
-| `finalize_image_upload` | Étape 2 : vérifie et enregistre l'image dans la médiathèque de l'équipe, et renvoie un id de média ; référencez-le via `flagImg` / `landingImage` dans `update_form`. |
+| `finalize_image_upload` | Étape 2 : vérifie et enregistre l'image dans la médiathèque de l'équipe, et renvoie un id de média ; référencez-le via `flagImg` / `landingImage` dans `update_form`, ou `report.outcomes[].image` pour un type de résultat. |
 
 <Callout type="info">
   Parcours types :
@@ -302,7 +302,7 @@ Consultez les performances des quiz et les réponses pour que l'IA puisse boucle
 - **Le type de question ne peut pas être modifié** : pour changer de type, utilisez `delete_question` puis `add_question` pour reconstruire la question. Les choix peuvent être remplacés en bloc avec `update_question`, mais les **votes de résultat d'une question TrueFalse** (`trueOutcomes` / `falseOutcomes`) nécessitent toujours une suppression puis une recréation.
 - **Notation propre à chaque scène** : dans les scènes du quiz noté et du quiz de résultat, `update_question` refuse les paramètres de premier niveau `score` / `correctAnswer` / `aiMatch` ; passez plutôt des choix portant `choices[i].score` (notation par option) ou `choices[i].outcomes` (votes).
 - **Types de questions par scène** : Ordering est réservé au quiz de connaissances ; Rate est réservé au quiz noté ; dans un quiz noté, FillBlank ne fait que recueillir des données ; les quiz de résultat acceptent SingleCheck / MultiCheck / DropDown / TrueFalse (ainsi que les sauts de page et les blocs d'affichage).
-- **Images des résultats** : les **images** des types de résultat ne peuvent pas encore être téléversées via MCP : configurez-les dans l'éditeur (les images déjà configurées sont conservées lorsque MCP met à jour `report.outcomes`).
+- **Images des résultats** : définissez l'**image** d'un type de résultat avec `report.outcomes[].image` dans `create_form` ou `update_form`. Ce champ accepte un id de média renvoyé par `finalize_image_upload`, ou l'URL d'une image déjà présente dans la médiathèque de l'équipe. Si vous l'omettez, `update_form` conserve l'image actuelle ; passez une chaîne vide pour la supprimer.
 - **Les nouveaux quiz démarrent non publiés** : un quiz créé avec `create_form`, `create_form_from_template` ou `duplicate_form` ne peut pas recevoir de réponses (son lien affiche une page indisponible) tant qu'il n'est pas publié avec `update_form` et `isActive: true`, ou avec **Publier** dans l'éditeur. L'IA a pour consigne de vous demander avant de publier. Voir [Publier votre quiz](/fr/publish#publier-votre-quiz).
 - **La scène est verrouillée** après la création ; la **langue** ne peut être modifiée que tant que le quiz n'a aucune version linguistique.
 - **La suppression est réversible** : `delete_form` place le quiz dans la corbeille (purgée automatiquement après 90 jours), il ne s'agit pas d'une suppression définitive immédiate ; pour une suppression définitive, supprimez-le à nouveau dans l'interface d'administration.
